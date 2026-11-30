@@ -31,7 +31,7 @@ BusGo is a web-based bus booking application built using Python and Flask. Users
 
 ## Screenshots
 
-### User Interface
+### User Interface (Version-1)
 
 **Home Page**
 
@@ -74,6 +74,63 @@ BusGo is a web-based bus booking application built using Python and Flask. Users
 **All Bookings**
 
 [![All Bookings](screenshots/Admin_all_bookings.png)](screenshots/Admin_all_bookings.png)
+
+
+### Version 2: Redesigned UI
+
+#### User Interface (Version 2)
+
+**Home Page**
+
+[![User Home](screenshots/v2/user-home.png)](screenshots/v2/user-home.png)
+
+**Search Buses**
+
+[![User Search](screenshots/v2/user-search.png)](screenshots/v2/user-search.png)
+
+**Search Results**
+
+[![Search Results](screenshots/v2/search-results.png)](screenshots/v2/search-results.png)
+
+**Seat Selection**
+
+[![Seat Selection](screenshots/v2/seats.png)](screenshots/v2/seats.png)
+
+**My Bookings**
+
+[![My Bookings](screenshots/v2/my-bookings.png)](screenshots/v2/my-bookings.png)
+
+**User Bookings**
+
+[![User Bookings](screenshots/v2/user-bookings.png)](screenshots/v2/user-bookings.png)
+
+
+#### Admin Panel (Version 2)
+
+**Admin Home Page**
+
+[![Admin Home](screenshots/v2/admin-home.png)](screenshots/v2/admin-home.png)
+
+**Admin Dashboard**
+
+[![Admin Dashboard](screenshots/v2/admin-dashboard.png)](screenshots/v2/admin-dashboard.png)
+
+**Manage Buses**
+
+[![Manage Buses](screenshots/v2/admin-buses.png)](screenshots/v2/admin-buses.png)
+
+**Manage Schedules**
+
+[![Manage Schedules](screenshots/v2/admin-schedules.png)](screenshots/v2/admin-schedules.png)
+
+**Admin Booking**
+
+[![Admin Booking](screenshots/v2/admin-booking.png)](screenshots/v2/admin-booking.png)
+
+**Admin Bookings**
+
+[![Admin Bookings](screenshots/v2/admin-bookings.png)](screenshots/v2/admin-bookings.png)
+
 
 
 ## Run Locally
