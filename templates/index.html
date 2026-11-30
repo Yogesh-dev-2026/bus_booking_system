@@ -1,13 +1,32 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Book your bus ticket</h1>
-<form action="/search" method="get" class="card">
-  <label>From</label>
-  <input name="source" placeholder="Chennai" required>
-  <label>To</label>
-  <input name="destination" placeholder="Bangalore" required>
-  <label>Date</label>
-  <input type="date" name="travel_date" min="{{ today }}" required>
-  <button>Search buses</button>
-</form>
+<section class="hero">
+  <h1>Book your bus ticket in minutes</h1>
+  <p class="lead">Search a route, pick your seats and book.</p>
+  <form action="/search" method="get" class="search-card">
+    <div>
+      <label for="source">From</label>
+      <input id="source" name="source" placeholder="Chennai" required>
+    </div>
+    <div>
+      <label for="destination">To</label>
+      <input id="destination" name="destination" placeholder="Bangalore" required>
+    </div>
+    <div>
+      <label for="travel_date">Date</label>
+      <input id="travel_date" type="date" name="travel_date" min="{{ today }}" value="{{ today }}" required>
+    </div>
+    <button class="btn-amber">Search buses</button>
+  </form>
+</section>
+
+<h2 class="section-title">Popular routes</h2>
+<div class="routes">
+  <a class="route-card" href="/search?source=Chennai&amp;destination=Bangalore&amp;travel_date={{ today }}">
+    <strong>Chennai to Bangalore</strong><span>from ₹450 per seat</span>
+  </a>
+  <a class="route-card" href="/search?source=Chennai&amp;destination=Coimbatore&amp;travel_date={{ today }}">
+    <strong>Chennai to Coimbatore</strong><span>from ₹900 per seat</span>
+  </a>
+</div>
 {% endblock %}
