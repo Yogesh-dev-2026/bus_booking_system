@@ -1,5 +1,5 @@
 import os
-from datetime import date
+from datetime import date, timedelta
 from functools import wraps
 from flask import Flask, render_template, request, redirect, session, flash
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -260,21 +260,40 @@ def delete_bus(bus_id):
 def admin_schedules():
     db = get_db()
     if request.method == "POST":
+        bus_id = int(request.form["bus_id"])
         source = request.form["source"].strip()
         destination = request.form["destination"].strip()
+        departure_time = request.form["departure_time"]
         price = float(request.form["price"])
-        if not source or not destination or price <= 0:
-            flash("Fill all fields. Price must be more than 0")
+        repeat_days = int(request.form.get("repeat_days", 1))
+        start = date.fromisoformat(request.form["travel_date"])
+
+        if not source or not destination or price <= 0 or repeat_days < 1 or repeat_days > 90:
+            flash("Fill all fields. Price must be more than 0 and repeat days between 1 and 90")
         else:
-            db.execute(
-                """INSERT INTO schedules
-                   (bus_id, source, destination, travel_date, departure_time, price)
-                   VALUES (?, ?, ?, ?, ?, ?)""",
-                (int(request.form["bus_id"]), source, destination,
-                 request.form["travel_date"], request.form["departure_time"], price),
-            )
+            added = 0
+            skipped = 0
+            for i in range(repeat_days):
+                day = (start + timedelta(days=i)).isoformat()
+                exists = db.execute(
+                    "SELECT 1 FROM schedules WHERE bus_id = ? AND travel_date = ? AND departure_time = ?",
+                    (bus_id, day, departure_time),
+                ).fetchone()
+                if exists:
+                    skipped += 1
+                    continue
+                db.execute(
+                    """INSERT INTO schedules
+                       (bus_id, source, destination, travel_date, departure_time, price)
+                       VALUES (?, ?, ?, ?, ?, ?)""",
+                    (bus_id, source, destination, day, departure_time, price),
+                )
+                added += 1
             db.commit()
-            flash("Schedule added")
+            message = f"Added {added} schedule(s)"
+            if skipped:
+                message += f", skipped {skipped} that already existed"
+            flash(message)
         return redirect("/admin/schedules")
 
     buses = db.execute("SELECT * FROM buses").fetchall()

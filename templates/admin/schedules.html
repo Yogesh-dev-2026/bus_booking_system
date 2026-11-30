@@ -1,19 +1,25 @@
 {% extends "admin/admin_base.html" %}
 {% block admin_content %}
 <h2>Manage Schedules</h2>
+<p class="muted">Tip: set "Repeat for" to 30 to add the same bus every day for a month.</p>
 <form method="post" class="card">
-  <select name="bus_id" required>
-    {% for b in buses %}
-    <option value="{{ b.id }}">{{ b.name }} ({{ b.bus_type }})</option>
-    {% endfor %}
-  </select>
-  <input name="source" placeholder="From" required>
-  <input name="destination" placeholder="To" required>
-  <input type="date" name="travel_date" required>
-  <input type="time" name="departure_time" required>
-  <input type="number" name="price" placeholder="Price per seat" min="1" step="0.01" required>
+  <div>
+    <label for="bus_id">Bus</label>
+    <select id="bus_id" name="bus_id" required>
+      {% for b in buses %}
+      <option value="{{ b.id }}">{{ b.name }} ({{ b.bus_type }})</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div><label for="source">From</label><input id="source" name="source" placeholder="Chennai" required></div>
+  <div><label for="destination">To</label><input id="destination" name="destination" placeholder="Bangalore" required></div>
+  <div><label for="travel_date">First date</label><input id="travel_date" type="date" name="travel_date" required></div>
+  <div><label for="departure_time">Departure time</label><input id="departure_time" type="time" name="departure_time" required></div>
+  <div><label for="price">Price per seat</label><input id="price" type="number" name="price" min="1" step="0.01" required></div>
+  <div><label for="repeat_days">Repeat for (days)</label><input id="repeat_days" type="number" name="repeat_days" value="1" min="1" max="90" required></div>
   <button>Add schedule</button>
 </form>
+<div class="table-wrap">
 <table>
   <tr><th>ID</th><th>Bus</th><th>Route</th><th>Date</th><th>Time</th><th>Price</th><th></th></tr>
   {% for s in schedules %}
@@ -23,9 +29,10 @@
     <td>{{ s.source }} → {{ s.destination }}</td>
     <td>{{ s.travel_date }}</td>
     <td>{{ s.departure_time }}</td>
-    <td>₹{{ s.price }}</td>
+    <td>₹{{ '%g'|format(s.price) }}</td>
     <td><form method="post" action="/admin/schedules/{{ s.id }}/delete"><button>Delete</button></form></td>
   </tr>
   {% endfor %}
 </table>
+</div>
 {% endblock %}
