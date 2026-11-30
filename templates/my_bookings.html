@@ -1,17 +1,19 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>My Bookings</h2>
+<h1 class="page-title">My Bookings</h1>
+<div class="table-wrap">
 <table>
-  <tr><th>#</th><th>Bus</th><th>Route</th><th>Date</th><th>Seat</th><th>Passenger</th><th>Status</th><th></th></tr>
+  <tr><th>#</th><th>Bus</th><th>Route</th><th>Date</th><th>Seat</th><th>Passenger</th><th>Price</th><th>Status</th><th></th></tr>
   {% for b in bookings %}
   <tr>
     <td>{{ b.id }}</td>
     <td>{{ b.bus_name }}</td>
-    <td>{{ b.source }} → {{ b.destination }}</td>
+    <td>{{ b.source }} to {{ b.destination }}</td>
     <td>{{ b.travel_date }} {{ b.departure_time }}</td>
     <td>{{ b.seat_number }}</td>
     <td>{{ b.passenger_name }}</td>
-    <td>{{ b.status }}</td>
+    <td>₹{{ '%g'|format(b.price) }}</td>
+    <td><span class="status {{ 'ok' if b.status == 'CONFIRMED' else 'cancelled' }}">{{ b.status }}</span></td>
     <td>
       {% if b.status == 'CONFIRMED' %}
       <form method="post" action="/cancel/{{ b.id }}"><button>Cancel</button></form>
@@ -19,7 +21,8 @@
     </td>
   </tr>
   {% else %}
-  <tr><td colspan="8">No bookings yet.</td></tr>
+  <tr><td colspan="9">No bookings yet.</td></tr>
   {% endfor %}
 </table>
+</div>
 {% endblock %}
