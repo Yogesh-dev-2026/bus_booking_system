@@ -34,16 +34,19 @@ def init_db():
         "INSERT INTO buses (name, bus_type, total_seats) VALUES (?, ?, ?)",
         [("KPN Travels", "AC Sleeper", 20), ("SRS Express", "Non-AC Seater", 16)],
     )
-    tomorrow = (date.today() + timedelta(days=1)).isoformat()
+    schedules = []
+    for i in range(30):
+        day = (date.today() + timedelta(days=i)).isoformat()
+        schedules += [
+            (1, "Chennai", "Bangalore", day, "21:30", 850),
+            (2, "Chennai", "Bangalore", day, "06:00", 450),
+            (1, "Chennai", "Coimbatore", day, "22:00", 900),
+        ]
     db.executemany(
         """INSERT INTO schedules
            (bus_id, source, destination, travel_date, departure_time, price)
            VALUES (?, ?, ?, ?, ?, ?)""",
-        [
-            (1, "Chennai", "Bangalore", tomorrow, "21:30", 850),
-            (2, "Chennai", "Bangalore", tomorrow, "06:00", 450),
-            (1, "Chennai", "Coimbatore", tomorrow, "22:00", 900),
-        ],
+        schedules,
     )
     db.commit()
     db.close()
