@@ -1,34 +1,48 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>{{ schedule.bus_name }}: {{ schedule.source }} → {{ schedule.destination }}</h2>
-<p>{{ schedule.travel_date }} at {{ schedule.departure_time }} | ₹{{ schedule.price }} per seat</p>
+<h1 class="page-title">Choose your seats</h1>
+<p class="muted">{{ schedule.bus_name }} · {{ schedule.bus_type }} · {{ schedule.source }} to {{ schedule.destination }} · {{ schedule.travel_date }}, {{ schedule.departure_time }} · ₹{{ '%g'|format(schedule.price) }} per seat</p>
 
-<form method="post" class="card" data-price="{{ schedule.price }}">
-  <h3>Choose seats</h3>
-  <div class="seats">
-    {% for n in range(1, schedule.total_seats + 1) %}
-    <label class="seat">
-      <input type="checkbox" name="seats" value="{{ n }}" {% if n in booked %}disabled{% endif %}>
-      <span>{{ n }}</span>
-    </label>
-    {% endfor %}
+<form method="post" class="seat-layout" data-price="{{ schedule.price }}">
+  <div class="panel">
+    <div class="seats">
+      {% for n in range(1, schedule.total_seats + 1) %}
+      <label class="seat">
+        <input type="checkbox" name="seats" value="{{ n }}" {% if n in booked %}disabled{% endif %}>
+        <span>{{ n }}</span>
+      </label>
+      {% endfor %}
+    </div>
+    <div class="legend">
+      <span><i class="dot dot-free"></i>Available</span>
+      <span><i class="dot dot-sel"></i>Selected</span>
+      <span><i class="dot dot-booked"></i>Booked</span>
+    </div>
   </div>
-  <small>Grey = already booked</small>
-  <p>Total: ₹<span id="total">0</span></p>
 
-  <h3>Passenger details</h3>
-  <input name="passenger_name" placeholder="Passenger name" required>
-  <input type="number" name="passenger_age" placeholder="Age" min="1" max="120" required>
-  <input name="passenger_phone" placeholder="Phone (10 digits)" required>
-  <button>Confirm booking</button>
+  <div class="panel">
+    <h2>Passenger details</h2>
+    <label for="passenger_name">Passenger name</label>
+    <input id="passenger_name" name="passenger_name" placeholder="Full name" required>
+    <label for="passenger_age">Age</label>
+    <input id="passenger_age" type="number" name="passenger_age" placeholder="25" min="1" max="120" required>
+    <label for="passenger_phone">Phone</label>
+    <input id="passenger_phone" name="passenger_phone" placeholder="10 digits" required>
+    <div class="total-row">
+      <span id="chosen">No seats selected</span>
+      <strong>₹<span id="total">0</span></strong>
+    </div>
+    <button class="btn-amber btn-block">Confirm booking</button>
+  </div>
 </form>
 
 <script>
-  const form = document.querySelector("form");
+  const form = document.querySelector("form.seat-layout");
   const price = parseFloat(form.dataset.price);
   form.addEventListener("change", () => {
-    const count = form.querySelectorAll('input[name="seats"]:checked').length;
-    document.getElementById("total").textContent = count * price;
+    const picked = [...form.querySelectorAll('input[name="seats"]:checked')].map(i => i.value);
+    document.getElementById("chosen").textContent = picked.length ? "Seats " + picked.join(", ") : "No seats selected";
+    document.getElementById("total").textContent = picked.length * price;
   });
 </script>
 {% endblock %}
