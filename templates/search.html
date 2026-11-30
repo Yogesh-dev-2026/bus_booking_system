@@ -1,17 +1,28 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>{{ source }} → {{ destination }} on {{ travel_date }}</h2>
+<h1 class="page-title">{{ source }} to {{ destination }}</h1>
+<p class="muted">{{ travel_date }} · {{ buses|length }} bus{{ '' if buses|length == 1 else 'es' }} found</p>
+
 {% for s in buses %}
-<div class="card">
-  <h3>{{ s.bus_name }} <small>({{ s.bus_type }})</small></h3>
-  <p>Departs {{ s.departure_time }} | ₹{{ s.price }} per seat | {{ s.available }} seats left</p>
-  {% if s.available > 0 %}
-    <a class="btn" href="/book/{{ s.id }}">Select seats</a>
-  {% else %}
-    <b>Sold out</b>
-  {% endif %}
+<div class="bus-card">
+  <div class="bus-main">
+    <h3>{{ s.bus_name }}</h3>
+    <span class="chip">{{ s.bus_type }}</span>
+  </div>
+  <div class="bus-time"><small>Departs</small><strong>{{ s.departure_time }}</strong></div>
+  <div class="bus-seats">{{ s.available }} seats left</div>
+  <div class="bus-price">
+    <strong>₹{{ '%g'|format(s.price) }}</strong><small>per seat</small>
+    {% if s.available > 0 %}
+      <a class="btn" href="/book/{{ s.id }}">Select seats</a>
+    {% else %}
+      <span class="soldout">Sold out</span>
+    {% endif %}
+  </div>
 </div>
 {% else %}
-<p>No buses found for this route and date.</p>
+<div class="empty">No buses found for this route and date. Try another date.</div>
 {% endfor %}
+
+<a class="btn btn-ghost" href="/">New search</a>
 {% endblock %}
