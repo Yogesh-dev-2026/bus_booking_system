@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="admin-layout">
+  <aside class="sidebar">
+    <a href="/admin" {% if request.path == '/admin' %}class="active"{% endif %}>Dashboard</a>
+    <a href="/admin/buses" {% if request.path.startswith('/admin/buses') %}class="active"{% endif %}>Buses</a>
+    <a href="/admin/schedules" {% if request.path.startswith('/admin/schedules') %}class="active"{% endif %}>Schedules</a>
+    <a href="/admin/bookings" {% if request.path.startswith('/admin/bookings') %}class="active"{% endif %}>Bookings</a>
+  </aside>
+  <section class="admin-main">
+    {% block admin_content %}{% endblock %}
+  </section>
+</div>
+{% endblock %}
