@@ -1,13 +1,15 @@
-{% extends "base.html" %}
-{% block content %}
-<h2>Admin Dashboard</h2>
-<div class="card">
-  <p>Buses: <b>{{ stats.buses }}</b> |
-     Schedules: <b>{{ stats.schedules }}</b> |
-     Confirmed bookings: <b>{{ stats.bookings }}</b> |
-     Users: <b>{{ stats.users }}</b></p>
-  <a class="btn" href="/admin/buses">Manage Buses</a>
-  <a class="btn" href="/admin/schedules">Manage Schedules</a>
-  <a class="btn" href="/admin/bookings">All Bookings</a>
+{% extends "admin/admin_base.html" %}
+{% block admin_content %}
+<h1 class="page-title">Dashboard</h1>
+<div class="stats">
+  <div class="stat"><span>Buses</span><strong>{{ stats.buses }}</strong></div>
+  <div class="stat"><span>Schedules</span><strong>{{ stats.schedules }}</strong></div>
+  <div class="stat"><span>Confirmed bookings</span><strong>{{ stats.bookings }}</strong></div>
+  <div class="stat"><span>Users</span><strong>{{ stats.users }}</strong></div>
+</div>
+<div class="panel actions">
+  <a class="btn" href="/admin/buses">Manage buses</a>
+  <a class="btn" href="/admin/schedules">Manage schedules</a>
+  <a class="btn" href="/admin/bookings">All bookings</a>
 </div>
 {% endblock %}
